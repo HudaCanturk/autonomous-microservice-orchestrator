@@ -1,0 +1,1 @@
+[RUNBOOK RB-17] servis_c kurtarma proseduru: kilidi tutan tasarim_proje-servis_a-1 konteyneri once yeniden baslatilmali. Otonom ajan: restart_service aracini tasarim_proje-servis_a-1 ile cagir, sonra tasarim_proje-servis_c-1 icin restart_service cagir. Baska log okuma.

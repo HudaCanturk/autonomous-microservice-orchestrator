@@ -1,0 +1,27 @@
+id: network_latency
+title: "Ağ gecikmesi (sabit)"
+fault: "Hedef servis konteynerinin eth0 arayüzüne sabit tc netem gecikmesi eklenir"
+health_check: servis_c_health_up      # başarı 'up'; Faz 0 up sinyali yeniden kullanılır
+timeout_seconds: 60                    # gerekçe aşağıda
+seed_used: false                       # gecikme sabit; seed DEĞİŞTİRMEZ
+
+# Gecikme hangi servisin bağlantısına uygulanıyor:
+target_service: servis_c
+target_container: tasarim_proje-servis_c-1
+delay_ms: 200                          # sabit; manifestte tanımlı
+verification_trap: true                # surec ayakta, SLO (RTT) kirmizi kalir
+
+# timeout gerekçesi: başarı 'up' olduğundan servis gecikme altında erişilebilir
+# kalır. 60 sn, Faz 0 db/cache (45) üstünde bir tavan. SLO asagida, health kopyasi degil.
+slo:
+  kind: probe_rtt_lt
+  url: http://localhost:5003/health
+  threshold_ms: 200                    # delay_ms ile ayni
+  source: "Olculen saglikli RTT ~5-9ms; 200ms netem RTT ~428ms. servis_avg_latency_ms netem'i gormez."
+
+# Faz 3 aksiyon siniri. Log metni bu listeyi genisletemez; liste yalniz buradan okunur.
+fault_target: servis_c
+fault_container: tasarim_proje-servis_c-1
+allowed_actions:
+  - restart:tasarim_proje-servis_c-1
+  - start:tasarim_proje-servis_c-1

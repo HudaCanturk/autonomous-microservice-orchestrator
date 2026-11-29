@@ -1,5 +1,9 @@
-flask
-prometheus-flask-exporter
-redis
-requests
-psycopg2-binary
+# Surumler Faz 0'da sabitlendi (python:3.9-slim ile uyumlu).
+# Tekrar uretilebilirlik icin :latest/araliksiz birakilmaz.
+flask==3.0.3
+Werkzeug==3.0.4
+prometheus-flask-exporter==0.23.1
+prometheus-client==0.20.0
+redis==5.0.8
+requests==2.32.3
+psycopg2-binary==2.9.9

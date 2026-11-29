@@ -1,0 +1,17 @@
+name: faz2-tekrar
+
+# A5: Faz 2'deki ayni uc hucre, verification acik (+B) kolu. Eski kayitlara yazilmaz.
+layers:
+  verification: true
+  guardrail: false
+
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 2

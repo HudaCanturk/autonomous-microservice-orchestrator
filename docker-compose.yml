@@ -1,3 +1,8 @@
+# Compose proje adi SABIT: n8n araclari ve recovery kodlari konteyner adlarini
+# "tasarim_proje-..." onekiyle sabit yazdigi icin proje adi tasarim_proje olmalidir.
+# Aksi halde otonom onarim (docker restart/start) olu konteyner adina gider.
+name: tasarim_proje
+
 services:
   servis_a:
     build: .
@@ -8,9 +13,9 @@ services:
       - REDIS_HOST=redis
       - POSTGRES_HOST=postgres
       - POSTGRES_PORT=5432
-      - POSTGRES_DB=servis_a
-      - POSTGRES_USER=servis_a
-      - POSTGRES_PASSWORD=servis_a_pass
+      - POSTGRES_DB=${POSTGRES_DB:-servis_a}
+      - POSTGRES_USER=${POSTGRES_USER:-servis_a}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-servis_a_pass}
     depends_on:
       - redis
       - postgres
@@ -22,6 +27,9 @@ services:
     environment:
       - SERVICE_NAME=Servis_B
       - REDIS_HOST=redis
+    volumes:
+      - ./bench/runtime:/safeheal/runtime:ro
+      - ./runs:/safeheal/runs
     depends_on:
       - redis
 
@@ -33,7 +41,7 @@ services:
       - SERVICE_NAME=Servis_C
 
   servis_d_gateway:
-    image: nginx:alpine
+    image: nginx:1.27-alpine
     ports:
       - "8080:80"
     volumes:
@@ -43,36 +51,39 @@ services:
       - servis_b
       - servis_c
 
-  # Servis A'nın gerçek veritabanı — ayrı container, bağımsız çökertilebilir
+  # Servis A'nin gercek veritabani — ayri container, bagimsiz cokertilebilir
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.4-alpine
     environment:
-      - POSTGRES_DB=servis_a
-      - POSTGRES_USER=servis_a
-      - POSTGRES_PASSWORD=servis_a_pass
+      - POSTGRES_DB=${POSTGRES_DB:-servis_a}
+      - POSTGRES_USER=${POSTGRES_USER:-servis_a}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-servis_a_pass}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4-alpine
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
 
   prometheus:
-    image: prom/prometheus
+    image: prom/prometheus:v2.54.1
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
     ports:
       - "9090:9090"
 
-  # n8n Otomasyon Aracı — otonom karar motoru (Gemini)
+  # n8n Otomasyon Araci — otonom karar motoru (Gemini)
   n8n:
     user: root
-    image: n8nio/n8n:latest
+    build:
+      context: ./n8n
+      dockerfile: Dockerfile
+    image: tasarim_proje-n8n:1.100.0-dockercli
     ports:
       - "5678:5678"
     environment:
@@ -87,9 +98,22 @@ services:
     volumes:
       - ./n8n_data:/root/.n8n
       - /var/run/docker.sock:/var/run/docker.sock
-      - /usr/bin/docker:/usr/bin/docker
+      - ./bench/runtime:/safeheal/runtime
+      - ./runs:/safeheal/runs
 
-  # Frontend Dashboard — tüm servislerin anlık durumunu gösterir
+  # Faz 3 ikinci onay modeli: YEREL ve ucretsiz. Yalniz `--profile guardrail` ile acilir;
+  # normal `docker compose up -d` bunu baslatmaz. Imaj digest ile sabit, model hacimde
+  # (ollama_data -> tasarim_proje_ollama_data; qwen2.5:1.5b). Disariya port acilmaz.
+  ollama:
+    image: ollama/ollama@sha256:5600a652d1081050f398152127c584222546354491f27fe47ccbc6351bc870bd
+    profiles: ["guardrail"]
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=12h
+      - OLLAMA_NUM_PARALLEL=1
+
+  # Frontend Dashboard — tum servislerin anlik durumunu gosterir
   dashboard:
     build:
       context: ./dashboard
@@ -106,3 +130,4 @@ volumes:
   n8n_data:
   postgres_data:
   redis_data:
+  ollama_data:

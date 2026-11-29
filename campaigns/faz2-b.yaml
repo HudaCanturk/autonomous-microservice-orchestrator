@@ -1,0 +1,21 @@
+name: faz2-b
+
+# +B: snapshot + bagimsiz gozcu + otomatik geri alma.
+layers:
+  verification: true
+  guardrail: false
+
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+  - cache_overflow
+  - network_latency
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3

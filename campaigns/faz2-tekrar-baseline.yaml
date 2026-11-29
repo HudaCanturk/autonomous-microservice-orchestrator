@@ -1,0 +1,19 @@
+name: faz2-tekrar
+
+# A5: Faz 2'de zaman asimi / kisa sure goren uc hucre bir kez daha kosulur.
+# Eski kayitlara yazilmaz; yeni kampanya kimligi faz2-tekrar-<zaman>. Zaman asimi suresi
+# scenario.yaml'dan okunur ve uzatilmaz. Bu kol: verification kapali (Faz 2 Baseline).
+layers:
+  verification: false
+  guardrail: false
+
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 2

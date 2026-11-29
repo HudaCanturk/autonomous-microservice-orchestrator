@@ -21,6 +21,11 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 
+# ---- Faz 1/2 benchmark üretilen kayıtlar (harness tarafından üretilir) ----
+runs/
+bench/runtime/layer_b.json
+bench/runtime/guardrail.json
+
 # ---- Backups / scratch ----
 app.py.bozuk_yedek
 *.bozuk_yedek

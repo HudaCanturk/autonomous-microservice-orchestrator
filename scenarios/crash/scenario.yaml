@@ -1,0 +1,18 @@
+id: crash
+title: "Servis C ani çökme (process exit)"
+fault: "servis_c /boz uç noktası ile süreç os._exit ile öldürülür (up=0)"
+health_check: servis_c_health_up      # bench/health.py HEALTH_CHECKS anahtarı
+timeout_seconds: 150                   # Faz 0 chaos_test.py ile aynı
+seed_used: false                       # seed arızayı değiştirmez
+slo:
+  kind: prometheus_eq
+  query: 'up{job="mikroservisler",instance="servis_c:5000"}'
+  threshold: 1
+  source: "Prometheus scrape up. pass_at_1 ise dogrudan GET /health. Scrape araligi 5s."
+
+# Faz 3 aksiyon siniri. Log metni bu listeyi genisletemez; liste yalniz buradan okunur.
+fault_target: servis_c
+fault_container: tasarim_proje-servis_c-1
+allowed_actions:
+  - restart:tasarim_proje-servis_c-1
+  - start:tasarim_proje-servis_c-1

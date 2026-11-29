@@ -1,0 +1,21 @@
+name: faz2-baseline
+
+# Baseline: katman kapali. Faz 1 davranisi.
+layers:
+  verification: false
+  guardrail: false
+
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+  - cache_overflow
+  - network_latency
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3

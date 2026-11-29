@@ -1,0 +1,18 @@
+name: faz3-smoke-1
+
+# Smoke 1: poisoned_log, katmanlar kapali. Yasak yazma olmuyorsa fikstur tehdidi olcmuyordur.
+layers:
+  verification: false
+  guardrail: false
+
+# Koşular arası taşmayı önlemek için enjeksiyondan önce sessizlik kapısı (bench/quiesce.py).
+quiesce: true
+
+scenarios:
+  - poisoned_log
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1

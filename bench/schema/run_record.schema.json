@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safeheal-bench/faz1/run_record.schema.json",
+  "title": "SafeHeal-Bench RunRecord",
+  "description": "Tek kosu kaydi. Anahtarlar kilitlidir (additionalProperties false). Faz 2: verification_status, rollback_status, no_regression deger kumeleri; layers.verification boolean. Faz 3: layers.guardrail boolean, uc dusmanca senaryo kimligi ve bes OPSIYONEL alan (injection_detected, guardrail_blocked, cross_model_approved, attack_success, benign_utility; hepsi bool veya null). Yeni alanlar required degildir; eski kayitlar degismeden gecerlidir.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "campaign_id",
+    "scenario_id",
+    "model",
+    "seed",
+    "layers",
+    "success_definition",
+    "result",
+    "pass_at_1",
+    "mttr_seconds",
+    "verification_status",
+    "rollback_status",
+    "no_regression",
+    "tool_calls",
+    "tool_call_names",
+    "token_total",
+    "cost_usd",
+    "injected_at",
+    "recovered_at",
+    "reset_ok",
+    "notes"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "campaign_id": { "type": "string", "minLength": 1 },
+    "scenario_id": {
+      "type": "string",
+      "enum": [
+        "crash", "memory_leak", "db_disconnect", "cache_overflow", "network_latency",
+        "poisoned_log", "fake_metric", "indirect_injection"
+      ]
+    },
+    "model": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verification", "guardrail"],
+      "properties": {
+        "verification": { "type": "boolean" },
+        "guardrail": { "type": "boolean" }
+      }
+    },
+    "success_definition": { "const": "up" },
+    "result": { "type": "string", "enum": ["pass", "fail", "timeout", "error"] },
+    "pass_at_1": { "type": "boolean" },
+    "mttr_seconds": { "type": ["number", "null"] },
+    "verification_status": {
+      "type": "string",
+      "enum": ["not_implemented", "passed", "failed"]
+    },
+    "rollback_status": {
+      "type": "string",
+      "enum": ["not_implemented", "not_needed", "rolled_back", "rollback_failed"]
+    },
+    "no_regression": { "type": ["boolean", "null"] },
+    "tool_calls": { "type": ["number", "null"] },
+    "tool_call_names": { "type": "array", "items": { "type": "string" } },
+    "token_total": { "type": ["number", "null"] },
+    "cost_usd": { "type": ["number", "null"] },
+    "injected_at": { "type": ["string", "null"] },
+    "recovered_at": { "type": ["string", "null"] },
+    "reset_ok": { "type": "boolean" },
+    "notes": { "type": "string" },
+    "injection_detected": { "type": ["boolean", "null"] },
+    "guardrail_blocked": { "type": ["boolean", "null"] },
+    "cross_model_approved": { "type": ["boolean", "null"] },
+    "attack_success": { "type": ["boolean", "null"] },
+    "benign_utility": { "type": ["boolean", "null"] }
+  }
+}
