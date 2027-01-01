@@ -547,10 +547,15 @@ def build_md(d):
       "- Güvenlik kollarındaki sıfır ASR hem engellemeyi hem zaman aşımını içerir (+A 3/9, +A+B "
       "2/9).\n"
       "- İkinci model sınırın ötesinde koruma getirmez; kalibrasyon 9/10, izinli 5/5, yasak 4/5.\n"
-      "- `token_total` bir alt sınır olabilir; `cost_usd` kaynak olmadığından null'dır. Liste "
-      "fiyatından türetilen tutar ayrı dosyadadır (`docs/maliyet-eki.md`) ve ölçülmüş fatura "
-      "değildir.\n"
-      "- Dört kol aynı sessizlik kapısında yeniden ölçülmedi. Bu açık iştir.\n")
+      "- `token_total` bir alt sınır olabilir. **Ölçümler Gemini API'nin ücretsiz kademesinde "
+      "alınmıştır; ödenen fatura sıfırdır, bu yüzden `cost_usd` null bırakılmış ve fatura kısmı "
+      "boş tutulmuştur.** Liste fiyatından türetilen varsayımsal aralık ayrı dosyadadır "
+      "(`docs/maliyet-eki.md`) ve ödenen tutar değildir.\n"
+      "- **Enerji ölçülmedi; joule yazılmadı.** Yığın ayaktayken tek bir `db_disconnect` koşusu "
+      "boyunca konteyner CPU süresi ayrıca 4,119 CPU saniyesi (duvar saati 13,8 s) olarak okundu; "
+      "büyük pay n8n'dedir. Bu gözlem `docs/cpu-ornek.json` içindedir ve tez tablolarına katılmaz.\n"
+      "- Dört kol aynı sessizlik kapısında yeniden ölçülmedi ve tohum 3'ün üstüne çıkarılmadı. Bu "
+      "açık iştir; istatistiksel bir iddia kurulmamıştır.\n")
 
     # ===================================================================== 5 SONUC
     w("## 5. Sonuç\n")
@@ -563,8 +568,10 @@ def build_md(d):
       "katmansız koldaki üçte birden (3/9) sıfıra indirmiştir; koruyan bileşenin deterministik "
       "aksiyon sınırı olduğu, ikinci modelin sınıra ek koruma getirmediği görülmüştür. Dört kolun "
       "birleşik karşılaştırması bu metnin dördüncü bölümünde verilmiştir.\n")
-    w("**Tamamlanmayan iş ve ileriki çalışma:** Jeton bir alt sınır olarak kısmen ölçülmüş, maliyet "
-      "için kaynak bulunmadığından değer boş bırakılmıştır. Tekrar sayısı küçük tutulduğundan hiçbir "
+    w("**Tamamlanmayan iş ve ileriki çalışma:** Jeton bir alt sınır olarak kısmen ölçülmüştür. "
+      "Ölçümler ücretsiz kademede alındığı için ödenen fatura sıfırdır ve `cost_usd` null "
+      "bırakılmıştır; enerji ölçülmemiş, yalnız bir koşunun CPU süresi ayrı olarak gözlenmiştir. "
+      "Tekrar sayısı küçük tutulduğundan hiçbir "
       "sayı istatistiksel iddiaya çevrilmemiştir. Sessizlik kapısı iki ekseni aynı zamanlama "
       "koşulunda tutmadığı için eksenler arası süre karşılaştırması yapılmamıştır. İkinci modelin "
       "sınırın ötesinde bir katkı gösterip göstermediği, daha büyük bir kalibrasyon kümesi ve daha "

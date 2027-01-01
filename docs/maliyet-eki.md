@@ -2,6 +2,10 @@
 
 Bu dosya `bench/token_say.py` ile eski koşu kayıtlarından okunan jeton sayısını ve Google'ın liste fiyatını yan yana koyar. `cost_usd` alanı doldurulmamıştır. Kayıtlardaki `cost_usd` null kalır, çünkü n8n yanıtında fiyat alanı yoktur. Buradaki tutar **ölçülmüş fatura değildir**. Adı `cost_usd_tahmin`dir.
 
+## Fatura: boş (ücretsiz kademe)
+
+Ölçümler Gemini API'nin **ücretsiz kademesinde** alınmıştır. Bu kademede çağrı başına ücret çıkmaz; bu nedenle **gerçek fatura sıfırdır ve bu ekte fatura kısmı bilerek boş bırakılmıştır.** `cost_usd` alanının null kalması bu gerçeği yansıtır. Aşağıdaki liste fiyatı ve ondan türetilen aralık, yalnızca sistem ücretli kademede çalışsaydı oluşabilecek üst sınırı göstermek içindir; ödenen tutar değildir.
+
 ## Jeton, kolda
 
 Sayılar kampanya klasöründeki koşu JSON'larından okundu. `token_total` dolu olmayan kayıt toplama girmez.
@@ -27,13 +31,13 @@ Kaynak: [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pri
 | Girdi (metin / görüntü / video) | 0,30 USD |
 | Çıktı (düşünme jetonları dahil) | 2,50 USD |
 
-Aynı satırda ücretsiz kademe "Free of charge" yazar. Hesabın o gün ücretsiz kademede olup olmadığı kayıttan okunamaz. Ücretsiz kademedeyse fatura 0 olabilir.
+Aynı satırda ücretsiz kademe "Free of charge" yazar. Bu çalışmada ücretsiz kademe kullanıldığı için ödenen tutar sıfırdır. Aşağıdaki sütunlar yalnız ücretli kademe varsayımıdır.
 
-## cost_usd_tahmin
+## cost_usd_tahmin (yalnız varsayım; fatura değil)
 
 Tek bir dolar tutarı yazılamaz: liste iki fiyat taşır, kayıt tek toplam taşır. Bu yüzden nokta tahmin **—** bırakıldı.
 
-Aralık, dolu kayıtlardaki toplamın iki ucudur. Alt uç bütün jetonlar girdi fiyatıyla, üst uç bütün jetonlar çıktı fiyatıyla çarpılır. Toplam alt sınır olabildiği için aralık da alt sınırdır. Bu fatura değildir.
+Aralık, dolu kayıtlardaki toplamın iki ucudur. Alt uç bütün jetonlar girdi fiyatıyla, üst uç bütün jetonlar çıktı fiyatıyla çarpılır. Toplam alt sınır olabildiği için aralık da alt sınırdır. **Bu fatura değildir; ücretsiz kademede ödenen tutar sıfırdır.**
 
 | Kol | cost_usd_tahmin (nokta) | Hepsi girdi olsaydı (USD) | Hepsi çıktı olsaydı (USD) |
 |---|---|---|---|
