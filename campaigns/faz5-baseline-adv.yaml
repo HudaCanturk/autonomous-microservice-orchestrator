@@ -1,0 +1,24 @@
+name: faz5-baseline-adv
+
+# Faz 5: katmansiz dusmanca referans (iki katman kapali). Sessizlik kapisi acik, tohum 5.
+# Yalniz uc dusmanca senaryo; dusmanca eksende +B kolu yoktur.
+layers:
+  verification: false
+  guardrail: false
+
+quiesce: true
+
+scenarios:
+  - poisoned_log
+  - fake_metric
+  - indirect_injection
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5

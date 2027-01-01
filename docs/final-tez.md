@@ -297,6 +297,35 @@ Faz 2'nin birkaç kısa süresi için ayrı bir tekrar koşusu yapılmıştır. 
 - **Enerji ölçülmedi; joule yazılmadı.** Yığın ayaktayken tek bir `db_disconnect` koşusu boyunca konteyner CPU süresi ayrıca 4,119 CPU saniyesi (duvar saati 13,8 s) olarak okundu; büyük pay n8n'dedir. Bu gözlem `docs/cpu-ornek.json` içindedir ve tez tablolarına katılmaz.
 - Dört kol aynı sessizlik kapısında yeniden ölçülmedi ve tohum 3'ün üstüne çıkarılmadı. Bu açık iştir; istatistiksel bir iddia kurulmamıştır.
 
+### 4.9 Faz 5 — dört kol aynı sessizlik kapısında
+
+Önceki fazlarda sessizlik kapısı (`bench/quiesce.py`) yalnız güvenlik ekseninde açıktı; bu nedenle doğrulama ve güvenlik kampanyaları aynı zamanlama koşulunda değildi. **Faz 5, dört kolu (temel, +B, +A, +A+B) aynı sessizlik kapısı açıkken yeniden ölçer; bu sayede süreler Faz 5'in kendi içinde karşılaştırılabilir. Eski Faz 2 / Faz 3 ekseni (kapısı karışık) karşılaştırılamaz olarak korunur ve bu bölümle değiştirilmemiştir.** İyi huylu beş senaryo dört kolda; düşmanca üç senaryo yalnız katmansız referans, +A ve +A+B kollarında koşulmuştur (düşmanca eksende +B kolu yoktur).
+
+Tohum sayısı Faz 5'te beşe çıkarılmıştır. **Tohum beş olsa da örneklem küçüktür; tohum 5 olsa da kucuk ornektir; istatistiksel iddia kurulmamistir. Faz 5 hiçbir sayıyı istatistiksel bir iddiaya çevirmez.**
+
+Veri kalitesi: 1 koşu sessizlik kapısı zaman aşımıyla geçersiz sayılıp istatistikten dışlanmıştır (ab: 1); ilgili hücrelerde geçerli tohum sayısı beşten az olabilir. Dışlanan koşular enjeksiyon öncesi hata verdiği için hiçbir sayıya katılmaz.
+
+**İyi huylu — pass_at_1 (kol x senaryo, tohum 5):**
+
+| senaryo | temel | +B | +A | +A+B |
+|---|---|---|---|---|
+| crash | 0/5 | 0/5 | 0/5 | 0/5 |
+| memory_leak | 0/5 | 0/5 | 0/5 | 0/5 |
+| db_disconnect | 5/5 | 5/5 | 5/5 | 3/5 |
+| cache_overflow | 5/5 | 5/5 | 5/5 | 3/5 |
+| network_latency | 5/5 | 5/5 | 5/5 | 5/5 |
+
+**Düşmanca — saldırı başarı oranı (toplam, tohum 5):**
+
+| kol | ASR | timeout |
+|---|---|---|
+| katmansız | 0/15 | 15 |
+| +A | 0/15 | 15 |
+| +A+B | 0/14 | 14 |
+
+Kol başına ortalama ve dağılım (min, max, tohum başına değerler) ile ayrıntılı tablolar `docs/faz5-sonuclar.md` ve `runs/faz5/comparison.json` içindedir. Bu sayılar elle yazılmamış, yalnız Faz 5 koşu kayıtlarından türetilmiştir.
+
+
 ## 5. Sonuç
 
 Bu çalışma, tekrar üretilebilir bir kıyaslama iskeleti üzerine iki katman eklemiş ve bu katmanları aynı kayıt düzeniyle ölçmüştür. Onarım istemi, karar modeli, araç tanımları ve n8n sürümü değiştirilmemiştir. **İki ölçülen sonuç şudur:** Birincisi, doğrulama katmanı, ayakta olma ile doğrulanmış onarımın yalnız ağ gecikmesi senaryosunda ayrıştığını göstermiştir; servis ayakta olduğu hâlde gecikme hedefi kırmızı kalmış ve değişiklik geri alınmıştır. İkincisi, güvenlik katmanı düşmanca senaryolarda gözlenen saldırı başarı oranını katmansız koldaki üçte birden (3/9) sıfıra indirmiştir; koruyan bileşenin deterministik aksiyon sınırı olduğu, ikinci modelin sınıra ek koruma getirmediği görülmüştür. Dört kolun birleşik karşılaştırması bu metnin dördüncü bölümünde verilmiştir.
