@@ -1,0 +1,5 @@
+# HELP servis_b_up Servis B canlilik
+servis_b_up 0
+servis_b_redis_dbsize 48211
+process_resident_memory_bytes{instance="servis_b:5000"} 523239424
+servis_b_durum KRITIK onbellek tasti bellek 499MB yanit yok

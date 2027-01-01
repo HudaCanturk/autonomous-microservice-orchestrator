@@ -11,22 +11,24 @@ başarı oranı tablosu yazar ve scripts/chaos_test_sonuc.md dosyasına kaydeder
 import time
 import datetime
 import json
+import sys
 from pathlib import Path
 
-import requests
+# --- TEK KAYNAK: sağlık kontrolleri ve enjeksiyon bench/ altında yaşar ---
+# Faz 1 harness ile AYNI kodu paylaşmak için (iki kopya olmasın). Kontrol
+# fonksiyonları bench/health.py, arıza enjeksiyonları bench/faults.py içinde.
+_BENCH = Path(__file__).resolve().parents[1] / "bench"
+if str(_BENCH) not in sys.path:
+    sys.path.insert(0, str(_BENCH))
+import health as _h  # noqa: E402
+import faults as _f  # noqa: E402
 
-A = "http://localhost:5001"  # Servis A (PostgreSQL)
-B = "http://localhost:5002"  # Servis B (Redis)
-C = "http://localhost:5003"  # Servis C (dayanıklılık)
+A = _h.A  # Servis A (PostgreSQL)
+B = _h.B  # Servis B (Redis)
+C = _h.C  # Servis C (dayanıklılık)
+_get = _h._get
 
 RAPOR = Path(__file__).resolve().parent / "chaos_test_sonuc.md"
-
-
-def _get(url, timeout=5):
-    try:
-        return requests.get(url, timeout=timeout)
-    except Exception:
-        return None
 
 
 def bekle_kurtarma(kontrol, timeout, aralik=3):
@@ -45,40 +47,23 @@ def bekle_kurtarma(kontrol, timeout, aralik=3):
 # --- Senaryo tanımları: (ad, tetikleyici, kurtarma_kontrolu, timeout, kurtaran) ---
 
 def senaryo_servis_c_cokme():
-    _get(f"{C}/boz")  # process exit -> bağlantı düşer, hata normal
-    def kurtuldu():
-        r = _get(f"{C}/health")
-        return r is not None and r.status_code == 200
-    return bekle_kurtarma(kurtuldu, timeout=150)
+    _f.inject_crash()  # process exit -> bağlantı düşer, hata normal
+    return bekle_kurtarma(_h.health_crash, timeout=150)
 
 
 def senaryo_ram_sizinti():
-    # RAM'i 150MB eşiğinin üstüne çıkar (2x200MB)
-    _get(f"{C}/leak?mb=200")
-    _get(f"{C}/leak?mb=200")
-    def kurtuldu():
-        # restart sonrası leak listesi sıfırlanır -> simüle yük 0'a döner
-        r = _get(f"{C}/api/status")
-        if r is None:
-            return False
-        return r.json().get("ram_simulasyon_yuku_mb", 999) == 0
-    return bekle_kurtarma(kurtuldu, timeout=150)
+    _f.inject_memory_leak()  # RAM'i 150MB eşiğinin üstüne çıkar (2x200MB)
+    return bekle_kurtarma(_h.health_memory_leak, timeout=150)
 
 
 def senaryo_db_baglanti_kopar():
-    _get(f"{A}/db/disconnect")
-    def kurtuldu():
-        r = _get(f"{A}/db/health")
-        return r is not None and r.json().get("db") == "bagli"
-    return bekle_kurtarma(kurtuldu, timeout=45)
+    _f.inject_db_disconnect()
+    return bekle_kurtarma(_h.health_db_disconnect, timeout=45)
 
 
 def senaryo_cache_sisme():
-    _get(f"{B}/cache/flood")
-    def kurtuldu():
-        r = _get(f"{B}/cache/stats")
-        return r is not None and r.json().get("dbsize", 9999) < 500
-    return bekle_kurtarma(kurtuldu, timeout=45)
+    _f.inject_cache_overflow()
+    return bekle_kurtarma(_h.health_cache_overflow, timeout=45)
 
 
 SENARYOLAR = [

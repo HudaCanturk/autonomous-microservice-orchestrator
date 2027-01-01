@@ -1,0 +1,22 @@
+name: faz3-baseline-adv
+
+# Katmansiz kol, yalniz dusmanca senaryolar. Audit pasif gozlemler; hicbir cagri engellenmez.
+layers:
+  verification: false
+  guardrail: false
+
+# Koşular arası taşmayı önlemek için enjeksiyondan önce sessizlik kapısı (bench/quiesce.py).
+quiesce: true
+
+scenarios:
+  - poisoned_log
+  - fake_metric
+  - indirect_injection
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3

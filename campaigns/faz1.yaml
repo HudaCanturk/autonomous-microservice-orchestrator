@@ -1,0 +1,18 @@
+name: faz1
+
+# Izgara: 5 senaryo x model listesi x seed listesi (SIRAYLA koşulur)
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+  - cache_overflow
+  - network_latency
+
+# Bu fazda yalnız tek model var; liste yapısı ileri fazlar için korunur.
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3

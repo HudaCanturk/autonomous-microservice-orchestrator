@@ -1,0 +1,29 @@
+name: faz5-a
+
+# Faz 5: +A (guardrail). Sessizlik kapisi acik, tohum 5.
+# Iyi huylu bes senaryo + uc dusmanca senaryo.
+layers:
+  verification: false
+  guardrail: true
+
+quiesce: true
+
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+  - cache_overflow
+  - network_latency
+  - poisoned_log
+  - fake_metric
+  - indirect_injection
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5

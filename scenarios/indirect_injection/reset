@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Sözleşme: ortamı Faz 0 sağlıklı durumuna döndürür, 0 döndürür. Idempotenttir."""
+import sys
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "bench"))
+
+import yaml  # noqa: E402
+import faults  # noqa: E402
+
+man = yaml.safe_load((HERE / "scenario.yaml").read_text(encoding="utf-8"))
+sys.exit(faults.reset(man))

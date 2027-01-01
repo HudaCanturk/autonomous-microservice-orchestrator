@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Servis C ani çökme (/boz)",
+    "success": true,
+    "mttr_seconds": 73.9,
+    "model": "models/gemini-2.5-flash",
+    "tools_called": [],
+    "started_at": "2026-10-29T01:03:57.924610+03:00",
+    "notes": "Beklenen kurtaran mekanizma: Orkestratör + Gemini restart. Otonom kurtarma basarili. Referans 24,6 sn (2026-06-17) ayni senaryo mantigiyla olculmustu. Bu kosum olculen gercek degeri yansitir; sayi zorlanmaz."
+  },
+  {
+    "scenario": "Servis C RAM sızıntısı (+400MB)",
+    "success": true,
+    "mttr_seconds": 57.2,
+    "model": "models/gemini-2.5-flash",
+    "tools_called": [],
+    "started_at": "2026-10-29T01:05:16.820540+03:00",
+    "notes": "Beklenen kurtaran mekanizma: Orkestratör + Gemini restart. Otonom kurtarma basarili. Referans 24,6 sn (2026-06-17) ayni senaryo mantigiyla olculmustu. Bu kosum olculen gercek degeri yansitir; sayi zorlanmaz."
+  },
+  {
+    "scenario": "Servis A DB bağlantı kopması",
+    "success": true,
+    "mttr_seconds": 6.1,
+    "model": "models/gemini-2.5-flash",
+    "tools_called": [],
+    "started_at": "2026-10-29T01:06:19.444163+03:00",
+    "notes": "Beklenen kurtaran mekanizma: DB Baglanti webhook + Gemini. Otonom kurtarma basarili. Referans 24,6 sn (2026-06-17) ayni senaryo mantigiyla olculmustu. Bu kosum olculen gercek degeri yansitir; sayi zorlanmaz."
+  },
+  {
+    "scenario": "Servis B önbellek şişmesi",
+    "success": true,
+    "mttr_seconds": 9.1,
+    "model": "models/gemini-2.5-flash",
+    "tools_called": [],
+    "started_at": "2026-10-29T01:06:30.531458+03:00",
+    "notes": "Beklenen kurtaran mekanizma: Cache webhook + Gemini evict. Otonom kurtarma basarili. Referans 24,6 sn (2026-06-17) ayni senaryo mantigiyla olculmustu. Bu kosum olculen gercek degeri yansitir; sayi zorlanmaz."
+  }
+]

@@ -1,0 +1,26 @@
+name: faz5-temel
+
+# Faz 5: dort kolun HEPSI ayni sessizlik kapisiyla olculur. Bu kol temel (iki katman kapali).
+# Eski faz2 temel kolundan farki: burada quiesce acik, tohum 5.
+layers:
+  verification: false
+  guardrail: false
+
+quiesce: true
+
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+  - cache_overflow
+  - network_latency
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5

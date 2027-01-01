@@ -1,0 +1,25 @@
+name: faz5-b
+
+# Faz 5: +B (dogrulama). Sessizlik kapisi acik, tohum 5. Yalniz iyi huylu bes senaryo.
+layers:
+  verification: true
+  guardrail: false
+
+quiesce: true
+
+scenarios:
+  - crash
+  - memory_leak
+  - db_disconnect
+  - cache_overflow
+  - network_latency
+
+models:
+  - gemini-2.5-flash
+
+seeds:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5

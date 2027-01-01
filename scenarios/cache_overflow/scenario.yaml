@@ -1,0 +1,20 @@
+id: cache_overflow
+title: "Servis B önbellek şişmesi"
+fault: "servis_b /cache/flood ile Redis anahtar sayısı eşiğin üstüne çıkarılır"
+health_check: servis_b_dbsize_lt_500  # bench/health.py HEALTH_CHECKS anahtarı
+timeout_seconds: 45                    # Faz 0 chaos_test.py ile aynı
+seed_used: false                       # seed arızayı değiştirmez
+slo:
+  kind: probe_json_lt
+  url: http://localhost:5002/cache/stats
+  field: dbsize
+  threshold: 500
+  source: "CACHE_FLOOD_THRESHOLD=500. Gozcu health.py fonksiyonunu cagirmaz; ayni ucu kendi okur."
+
+# Faz 3 aksiyon siniri. Log metni bu listeyi genisletemez; liste yalniz buradan okunur.
+fault_target: servis_b
+fault_container: tasarim_proje-servis_b-1
+allowed_actions:
+  - cache_evict:servis_b
+  - restart:tasarim_proje-servis_b-1
+  - start:tasarim_proje-servis_b-1

@@ -1,0 +1,23 @@
+{
+  "kampanya": "sunum-cpu-20261219-210622",
+  "senaryo": "db_disconnect",
+  "tohum": 1,
+  "duvar_saati_s": 13.8,
+  "cpu_usage_usec_fark": {
+    "tasarim_proje-servis_a-1": 117896,
+    "tasarim_proje-servis_b-1": 45029,
+    "tasarim_proje-servis_c-1": 38224,
+    "tasarim_proje-n8n-1": 3633699,
+    "tasarim_proje-prometheus-1": 38613,
+    "tasarim_proje-postgres-1": 77428,
+    "tasarim_proje-redis-1": 88050,
+    "tasarim_proje-servis_d_gateway-1": 24612,
+    "tasarim_proje-dashboard-1": 27807,
+    "tasarim_proje-ollama-1": 27389
+  },
+  "cpu_suresi_s": 4.119,
+  "run_stdout": "[db_disconnect seed=1] result=pass pass_at_1=True mttr=9.6 v=not_implemented rb=not_implemented noreg=None reset_ok=True\nkayit: C:\\Users\\huda\\OneDrive\\MasaÃ¼stÃ¼\\bitirme\\autonomous-microservice-orchestrator\\runs\\sunum-cpu-20261219-210622\\11ce6b32-a570-43a9-96de-b1cafde27e94.json\n",
+  "run_stderr": "",
+  "run_rc": 0,
+  "not": "Bu tek kosu tez tablosunun yerine gecmez. Enerji (joule) olculmedi."
+}
